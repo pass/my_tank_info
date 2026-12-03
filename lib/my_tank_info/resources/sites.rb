@@ -28,6 +28,12 @@ module MyTankInfo
       AtgMultiCommandResult.new post_request(path, body: {commands: Array(commands).join(";")}).body
     end
 
+    # Permanently closes a site: MyTankInfo deactivates it with its events,
+    # comm devices and polling entries, deleting nothing. Needs FullAdmin.
+    def shutdown(site_id:)
+      post_request("api/admin/sites/#{site_id}/shutdown", body: {})
+    end
+
     def passive_poll(site_id:, timeout_seconds: nil)
       path = "api/sites/#{site_id}/passivepoll"
       path += "?timeoutSeconds=#{timeout_seconds}" unless timeout_seconds.nil?

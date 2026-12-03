@@ -449,4 +449,35 @@ class SitesResourceTest < Minitest::Test
       client.sites.run_atg_multi_commands(site_id: SITE_ID, commands: ["I20100"])
     end
   end
+
+  def test_shutdown
+    stub =
+      stub_request(
+        "/api/admin/sites/#{SITE_ID}/shutdown",
+        method: :post,
+        body: {},
+        response: [200, {}, ""]
+      )
+
+    client = MyTankInfo::Client.new(api_key: "fake", adapter: :test, stubs: stub)
+    response = client.sites.shutdown(site_id: SITE_ID)
+
+    assert_equal 200, response.status
+  end
+
+  def test_shutdown_forbidden
+    stub =
+      stub_request(
+        "/api/admin/sites/#{SITE_ID}/shutdown",
+        method: :post,
+        body: {},
+        response: [403, {"Content-Type" => "application/json"}, '"Access denied"']
+      )
+
+    client = MyTankInfo::Client.new(api_key: "fake", adapter: :test, stubs: stub)
+
+    assert_raises MyTankInfo::RequestForbiddenError do
+      client.sites.shutdown(site_id: SITE_ID)
+    end
+  end
 end
