@@ -46,7 +46,9 @@ GEM
       reline (>= 0.4.2)
     json (2.21.2)
     logger (1.7.0)
-    minitest (5.27.0)
+    minitest (6.1.0)
+      drb (~> 2.0)
+      prism (>= 1.5, < 3)
     net-http (0.7.0)
       uri
     pp (0.6.4)
@@ -83,7 +85,7 @@ PLATFORMS
 
 DEPENDENCIES
   debug
-  minitest (~> 5.0)
+  minitest (~> 6.1)
   my_tank_info!
   rake (~> 13.0)
 
